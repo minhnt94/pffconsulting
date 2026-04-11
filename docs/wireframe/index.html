@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PFF Consulting — Tư Vấn Tài Chính · Pháp Lý · Công Nghệ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+/* === RESET & BASE === */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0F1F3F;--navy-light:#1A3058;--gold:#D4AF37;--gold-hover:#C4A030;
+  --warm-gray:#F5F3F0;--white:#FFFFFF;--text-primary:#1A1A1A;--text-secondary:#4A5568;
+  --text-on-dark:#E8E6E3;--border:#E2E0DD;
+  --shadow-sm:0 1px 3px rgba(15,31,63,0.06);--shadow-md:0 4px 12px rgba(15,31,63,0.08);
+  --shadow-lg:0 8px 30px rgba(15,31,63,0.12);--shadow-gold:0 4px 20px rgba(212,175,55,0.25);
+  --radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-full:9999px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Be Vietnam Pro',sans-serif;font-size:15px;line-height:1.6;color:var(--text-primary);background:var(--warm-gray);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Manrope',sans-serif;color:var(--text-primary);line-height:1.2}
+h1{font-size:32px;font-weight:800;letter-spacing:-0.02em;line-height:1.15}
+h2{font-size:26px;font-weight:700;letter-spacing:-0.01em}
+h3{font-size:20px;font-weight:700;line-height:1.3}
+h4{font-size:18px;font-weight:600;line-height:1.3}
+a{text-decoration:none;color:inherit;transition:color 200ms ease}
+img{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* === REVEAL ANIMATION === */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 600ms ease-out,transform 600ms ease-out}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:100ms}
+.reveal-delay-2{transition-delay:200ms}
+.reveal-delay-3{transition-delay:300ms}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* === NAVBAR === */
+.navbar{background:var(--navy);padding:16px 0;position:fixed;top:0;left:0;right:0;z-index:100;transition:box-shadow 300ms ease}
+.navbar.scrolled{box-shadow:0 2px 20px rgba(0,0,0,0.3)}
+.navbar .container{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:'Manrope',sans-serif;font-size:22px;font-weight:800;color:var(--white)}
+.logo span{color:var(--gold)}
+.nav-links{display:none;gap:32px;align-items:center}
+.nav-links a{color:var(--text-on-dark);font-size:14px;font-weight:500;letter-spacing:0.02em;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:width 200ms ease}
+.nav-links a:hover::after{width:100%}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--navy);font-family:'Be Vietnam Pro',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.03em;padding:12px 24px;border-radius:var(--radius-sm);border:none;cursor:pointer;transition:all 200ms ease;white-space:nowrap}
+.btn-primary:hover{background:var(--gold-hover);box-shadow:var(--shadow-gold);transform:translateY(-1px)}
+.btn-secondary{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--navy);font-family:'Be Vietnam Pro',sans-serif;font-size:14px;font-weight:600;padding:12px 24px;border-radius:var(--radius-sm);border:2px solid var(--navy);cursor:pointer;transition:all 200ms ease}
+.btn-secondary:hover{background:var(--navy);color:var(--white)}
+.mobile-toggle{display:flex;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.mobile-toggle span{width:24px;height:2px;background:var(--white);border-radius:2px;transition:all 200ms ease}
+.mobile-menu{display:none;position:fixed;top:56px;left:0;right:0;background:var(--navy);padding:24px 20px;flex-direction:column;gap:20px;border-top:1px solid var(--navy-light)}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:var(--text-on-dark);font-size:16px;font-weight:500;padding:8px 0}
+
+/* === HERO === */
+.hero{background:var(--navy);padding:120px 0 80px;overflow:hidden}
+.hero .container{display:flex;flex-direction:column;gap:40px}
+.hero-content{max-width:600px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(212,175,55,0.12);color:var(--gold);font-size:13px;font-weight:600;padding:8px 16px;border-radius:var(--radius-full);margin-bottom:24px;letter-spacing:0.03em}
+.hero h1{color:var(--white);margin-bottom:20px}
+.hero p{color:var(--text-on-dark);font-size:17px;line-height:1.7;margin-bottom:32px;max-width:480px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:16px}
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:280px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;max-width:440px}
+.hero-grid-item{background:rgba(255,255,255,0.1);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.18);border-radius:var(--radius-md);padding:28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;transition:all 300ms ease}
+.hero-grid-item:hover{background:rgba(255,255,255,0.18);border-color:var(--gold);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.2)}
+.hero-grid-item i{color:var(--gold);width:36px;height:36px;filter:drop-shadow(0 0 8px rgba(212,175,55,0.3))}
+.hero-grid-item span{color:var(--white);font-size:14px;font-weight:600}
+.hero-accent{position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,0.08) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+
+/* === TRUST BAR === */
+.trust-bar{background:var(--white);padding:48px 0;border-bottom:1px solid var(--border)}
+.trust-bar .container{display:grid;grid-template-columns:1fr;gap:32px;text-align:center}
+.stat-item .stat-number{font-family:'Manrope',sans-serif;font-size:36px;font-weight:800;color:var(--navy);letter-spacing:-0.02em;line-height:1.1}
+.stat-item .stat-number span{color:var(--gold)}
+.stat-item .stat-label{color:var(--text-secondary);font-size:14px;margin-top:4px}
+
+/* === SERVICES === */
+.services{background:var(--warm-gray);padding:48px 0}
+.section-header{text-align:center;margin-bottom:48px}
+.section-header .section-tag{display:inline-block;color:var(--gold);font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px}
+.section-header p{color:var(--text-secondary);max-width:520px;margin:12px auto 0;font-size:15px}
+.services-grid{display:grid;grid-template-columns:1fr;gap:24px}
+.service-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-md);padding:32px 24px;transition:transform 200ms ease,box-shadow 200ms ease}
+.service-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.service-icon{width:56px;height:56px;background:rgba(15,31,63,0.06);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.service-icon i{color:var(--navy);width:28px;height:28px}
+.service-card h3{margin-bottom:12px}
+.service-card p{color:var(--text-secondary);font-size:14px;line-height:1.7;margin-bottom:20px}
+.service-link{display:inline-flex;align-items:center;gap:6px;color:var(--navy);font-size:14px;font-weight:600}
+.service-link i{width:16px;height:16px;transition:transform 200ms ease}
+.service-link:hover i{transform:translateX(4px)}
+
+/* === PROCESS === */
+.process{background:var(--white);padding:48px 0}
+.process-steps{display:grid;grid-template-columns:1fr;gap:32px;counter-reset:step}
+.process-step{position:relative;padding-left:72px;counter-increment:step}
+.process-step::before{content:counter(step,decimal-leading-zero);position:absolute;left:0;top:0;width:52px;height:52px;background:var(--navy);color:var(--gold);font-family:'Manrope',sans-serif;font-size:18px;font-weight:800;border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center}
+.process-step h3{margin-bottom:8px}
+.process-step p{color:var(--text-secondary);font-size:14px;line-height:1.7}
+
+/* === TEAM === */
+.team{background:var(--warm-gray);padding:48px 0}
+.team-grid{display:grid;grid-template-columns:1fr;gap:24px}
+.team-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;transition:transform 200ms ease,box-shadow 200ms ease}
+.team-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.team-photo{width:100%;height:240px;background:linear-gradient(135deg,rgba(15,31,63,0.08),rgba(15,31,63,0.15));display:flex;align-items:center;justify-content:center}
+.team-photo i{color:var(--navy);opacity:0.2;width:64px;height:64px}
+.team-info{padding:24px}
+.team-info h4{margin-bottom:4px}
+.team-info .team-role{color:var(--gold);font-size:13px;font-weight:600;margin-bottom:12px}
+.team-info p{color:var(--text-secondary);font-size:14px;line-height:1.6}
+
+/* === TESTIMONIALS === */
+.testimonials{background:var(--navy);padding:48px 0}
+.testimonials .section-header h2{color:var(--white)}
+.testimonials .section-header p{color:var(--text-on-dark)}
+.testimonial-grid{display:grid;grid-template-columns:1fr;gap:24px}
+.testimonial-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:var(--radius-md);padding:32px 24px}
+.testimonial-quote{color:var(--text-on-dark);font-size:15px;line-height:1.7;margin-bottom:24px;font-style:italic;position:relative;padding-left:20px;border-left:3px solid var(--gold)}
+.testimonial-author{display:flex;align-items:center;gap:16px}
+.testimonial-avatar{width:48px;height:48px;border-radius:var(--radius-full);background:rgba(212,175,55,0.15);display:flex;align-items:center;justify-content:center}
+.testimonial-avatar span{color:var(--gold);font-family:'Manrope',sans-serif;font-weight:700;font-size:16px}
+.testimonial-meta .testimonial-name{color:var(--white);font-weight:600;font-size:14px}
+.testimonial-meta .testimonial-company{color:var(--text-on-dark);font-size:13px;opacity:0.7}
+.testimonial-metric{margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:8px}
+.testimonial-metric .metric-value{color:var(--gold);font-family:'Manrope',sans-serif;font-weight:800;font-size:22px}
+.testimonial-metric .metric-label{color:var(--text-on-dark);font-size:12px;opacity:0.7}
+
+/* === CONTACT === */
+.contact{background:var(--white);padding:48px 0}
+.contact-wrapper{display:grid;grid-template-columns:1fr;gap:40px}
+.contact-info h2{margin-bottom:16px}
+.contact-info>p{color:var(--text-secondary);margin-bottom:32px}
+.contact-detail{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px}
+.contact-detail i{color:var(--gold);width:20px;height:20px;flex-shrink:0;margin-top:2px}
+.contact-detail div{color:var(--text-secondary);font-size:14px;line-height:1.6}
+.contact-detail strong{color:var(--text-primary);font-weight:600;display:block;margin-bottom:2px}
+.contact-form{display:flex;flex-direction:column;gap:16px}
+.form-row{display:grid;grid-template-columns:1fr;gap:16px}
+.form-group label{display:block;font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:6px}
+.form-group input,.form-group textarea{width:100%;padding:14px 16px;border:1px solid var(--border);border-radius:var(--radius-sm);font-family:'Be Vietnam Pro',sans-serif;font-size:15px;color:var(--text-primary);background:var(--white);transition:border 200ms ease,box-shadow 200ms ease;outline:none}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,0.15)}
+.form-group textarea{resize:vertical;min-height:120px}
+.form-submit{text-align:left}
+.form-submit .btn-primary{width:100%;justify-content:center}
+
+/* === FOOTER === */
+.footer{background:var(--navy);padding:48px 0 0}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:32px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,0.08)}
+.footer-brand .logo{font-size:20px;margin-bottom:12px;display:block}
+.footer-brand p{color:var(--text-on-dark);font-size:14px;line-height:1.7;opacity:0.7;max-width:300px}
+.footer-col h4{color:var(--white);font-size:14px;margin-bottom:16px}
+.footer-col a{display:block;color:var(--text-on-dark);font-size:14px;opacity:0.7;padding:4px 0;transition:opacity 200ms ease}
+.footer-col a:hover{opacity:1;color:var(--gold)}
+.footer-social{display:flex;gap:12px;margin-top:16px}
+.footer-social a{width:40px;height:40px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;transition:all 200ms ease;color:var(--white)}
+.footer-social a:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.footer-social a svg{width:18px;height:18px;fill:currentColor}
+.footer-bottom{padding:20px 0;text-align:center}
+.footer-bottom p{color:var(--text-on-dark);font-size:13px;opacity:0.5}
+
+/* === DESKTOP === */
+@media(min-width:768px){
+  h1{font-size:42px}
+  h2{font-size:34px}
+  .container{padding:0 40px}
+  .trust-bar .container{grid-template-columns:repeat(3,1fr)}
+  .services-grid{grid-template-columns:repeat(2,1fr)}
+  .process-steps{grid-template-columns:repeat(3,1fr)}
+  .team-grid{grid-template-columns:repeat(2,1fr)}
+  .testimonial-grid{grid-template-columns:repeat(3,1fr)}
+  .form-row{grid-template-columns:1fr 1fr}
+  .contact-wrapper{grid-template-columns:1fr 1fr;gap:64px}
+  .footer-grid{grid-template-columns:2fr 1fr 1fr 1fr}
+  .services,.process,.team,.testimonials,.contact{padding:64px 0}
+  .trust-bar{padding:56px 0}
+  .form-submit .btn-primary{width:auto}
+}
+@media(min-width:1024px){
+  h1{font-size:52px}
+  h2{font-size:40px}
+  body{font-size:16px}
+  .nav-links{display:flex}
+  .mobile-toggle{display:none}
+  .hero .container{flex-direction:row;align-items:center;gap:64px}
+  .hero-content{flex:0 0 55%}
+  .hero-visual{flex:1}
+  .hero{padding:140px 0 100px}
+  .services-grid{grid-template-columns:repeat(3,1fr)}
+  .team-grid{grid-template-columns:repeat(4,1fr)}
+  .services,.process,.team,.testimonials,.contact{padding:80px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <a href="#" class="logo">PFF<span> Consulting</span></a>
+    <div class="nav-links">
+      <a href="#services">Dịch vụ</a>
+      <a href="#about">Về chúng tôi</a>
+      <a href="#team">Đội ngũ</a>
+      <a href="#contact">Liên hệ</a>
+      <a href="#contact" class="btn-primary">Tư Vấn Miễn Phí</a>
+    </div>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services">Dịch vụ</a>
+    <a href="#about">Về chúng tôi</a>
+    <a href="#team">Đội ngũ</a>
+    <a href="#contact">Liên hệ</a>
+    <a href="#contact" class="btn-primary" style="text-align:center">Tư Vấn Miễn Phí</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i data-lucide="shield-check" style="width:14px;height:14px"></i>
+        Đối tác tin cậy từ 2014
+      </div>
+      <h1>Giải Pháp Tư Vấn Toàn Diện Cho Doanh Nghiệp Việt Nam</h1>
+      <p>Tài chính · Pháp lý · Công nghệ — Đồng hành cùng sự phát triển bền vững của doanh nghiệp bạn với đội ngũ chuyên gia hàng đầu.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn-primary">
+          <i data-lucide="calendar" style="width:16px;height:16px"></i>
+          Đặt Lịch Tư Vấn Miễn Phí
+        </a>
+        <a href="#services" class="btn-secondary" style="color:var(--white);border-color:rgba(255,255,255,0.3)">
+          Khám Phá Dịch Vụ
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-accent"></div>
+      <div class="hero-grid">
+        <div class="hero-grid-item">
+          <i data-lucide="calculator"></i>
+          <span>Tài chính & Kế toán</span>
+        </div>
+        <div class="hero-grid-item">
+          <i data-lucide="scale"></i>
+          <span>Tư vấn Pháp lý</span>
+        </div>
+        <div class="hero-grid-item">
+          <i data-lucide="cpu"></i>
+          <span>Giải pháp Công nghệ</span>
+        </div>
+        <div class="hero-grid-item">
+          <i data-lucide="trending-up"></i>
+          <span>Tăng trưởng bền vững</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<section class="trust-bar">
+  <div class="container">
+    <div class="stat-item reveal">
+      <div class="stat-number">500<span>+</span></div>
+      <div class="stat-label">Doanh nghiệp đã đồng hành</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-1">
+      <div class="stat-number">10<span>+</span></div>
+      <div class="stat-label">Năm kinh nghiệm thị trường</div>
+    </div>
+    <div class="stat-item reveal reveal-delay-2">
+      <div class="stat-number">98<span>%</span></div>
+      <div class="stat-label">Khách hàng hài lòng</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Dịch vụ</span>
+      <h2>Giải Pháp Chuyên Biệt Cho Mọi Nhu Cầu</h2>
+      <p>Ba trụ cột dịch vụ cốt lõi, được thiết kế riêng để hỗ trợ doanh nghiệp vận hành hiệu quả và phát triển vượt bậc.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><i data-lucide="calculator"></i></div>
+        <h3>Tài Chính & Kế Toán</h3>
+        <p>Kiểm toán, kế toán doanh nghiệp, tư vấn thuế, lập kế hoạch tài chính và báo cáo tài chính theo chuẩn quốc tế. Tối ưu hóa dòng tiền và quản lý rủi ro tài chính.</p>
+        <a href="#contact" class="service-link">
+          Tìm hiểu thêm <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+      <div class="service-card reveal reveal-delay-1">
+        <div class="service-icon"><i data-lucide="scale"></i></div>
+        <h3>Tư Vấn Pháp Lý</h3>
+        <p>Luật doanh nghiệp, soạn thảo và rà soát hợp đồng, bảo hộ sở hữu trí tuệ, tuân thủ pháp luật và giải quyết tranh chấp thương mại.</p>
+        <a href="#contact" class="service-link">
+          Tìm hiểu thêm <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+      <div class="service-card reveal reveal-delay-2">
+        <div class="service-icon"><i data-lucide="cpu"></i></div>
+        <h3>Giải Pháp Công Nghệ</h3>
+        <p>Chuyển đổi số toàn diện, triển khai phần mềm doanh nghiệp (ERP, CRM), bảo mật thông tin và hạ tầng công nghệ đám mây.</p>
+        <a href="#contact" class="service-link">
+          Tìm hiểu thêm <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="about">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Quy trình</span>
+      <h2>Đồng Hành Từ Ý Tưởng Đến Thành Công</h2>
+      <p>Quy trình 3 bước đơn giản, minh bạch — giúp doanh nghiệp tiết kiệm thời gian và đạt kết quả nhanh chóng.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <h3>Tư Vấn & Đánh Giá</h3>
+        <p>Lắng nghe nhu cầu, phân tích hiện trạng doanh nghiệp và xác định các điểm cần cải thiện. Hoàn toàn miễn phí, không ràng buộc.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-1">
+        <h3>Triển Khai Giải Pháp</h3>
+        <p>Xây dựng lộ trình chi tiết và triển khai giải pháp phù hợp với quy mô, ngành nghề và mục tiêu cụ thể của doanh nghiệp.</p>
+      </div>
+      <div class="process-step reveal reveal-delay-2">
+        <h3>Hỗ Trợ Liên Tục</h3>
+        <p>Đồng hành dài hạn với doanh nghiệp, theo dõi kết quả, tối ưu hóa quy trình và hỗ trợ kịp thời mọi vấn đề phát sinh.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team" id="team">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag">Đội ngũ</span>
+      <h2>Chuyên Gia Hàng Đầu</h2>
+      <p>Đội ngũ tư vấn giàu kinh nghiệm, tận tâm với sứ mệnh đồng hành phát triển doanh nghiệp Việt.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal">
+        <div class="team-photo"><i data-lucide="user"></i></div>
+        <div class="team-info">
+          <h4>Nguyễn Văn Phúc</h4>
+          <div class="team-role">Giám đốc Điều hành</div>
+          <p>15 năm kinh nghiệm tư vấn chiến lược cho các doanh nghiệp vừa và lớn tại Việt Nam.</p>
+        </div>
+      </div>
+      <div class="team-card reveal reveal-delay-1">
+        <div class="team-photo"><i data-lucide="user"></i></div>
+        <div class="team-info">
+          <h4>Trần Thị Minh Anh</h4>
+          <div class="team-role">Giám đốc Tài chính</div>
+          <p>CPA, MBA — chuyên gia kiểm toán và tư vấn thuế quốc tế với hơn 12 năm trong ngành.</p>
+        </div>
+      </div>
+      <div class="team-card reveal reveal-delay-2">
+        <div class="team-photo"><i data-lucide="user"></i></div>
+        <div class="team-info">
+          <h4>Lê Hoàng Dũng</h4>
+          <div class="team-role">Trưởng phòng Pháp lý</div>
+          <p>Luật sư thành viên Đoàn Luật sư TP.HCM, chuyên sâu về luật doanh nghiệp và M&A.</p>
+        </div>
+      </div>
+      <div class="team-card reveal reveal-delay-3">
+        <div class="team-photo"><i data-lucide="user"></i></div>
+        <div class="team-info">
+          <h4>Phạm Quốc Bảo</h4>
+          <div class="team-role">Giám đốc Công nghệ</div>
+          <p>10 năm kinh nghiệm chuyển đổi số, từng dẫn dắt dự án ERP cho các tập đoàn đa quốc gia.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-tag" style="color:var(--gold)">Khách hàng nói gì</span>
+      <h2>Được Tin Tưởng Bởi Hàng Trăm Doanh Nghiệp</h2>
+      <p>Những chia sẻ thực tế từ các đối tác đã đồng hành cùng PFF Consulting.</p>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-quote">
+          "PFF Consulting đã giúp chúng tôi tái cấu trúc hệ thống tài chính, tiết kiệm đáng kể chi phí vận hành và đảm bảo tuân thủ pháp luật thuế."
+        </div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><span>HN</span></div>
+          <div class="testimonial-meta">
+            <div class="testimonial-name">Hoàng Ngọc</div>
+            <div class="testimonial-company">CEO, Sài Gòn Foods JSC</div>
+          </div>
+        </div>
+        <div class="testimonial-metric">
+          <span class="metric-value">35%</span>
+          <span class="metric-label">Giảm chi phí vận hành sau 6 tháng</span>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-1">
+        <div class="testimonial-quote">
+          "Đội ngũ pháp lý của PFF rất chuyên nghiệp. Họ đã hỗ trợ chúng tôi hoàn tất thủ tục M&A phức tạp chỉ trong 3 tháng, vượt xa kỳ vọng."
+        </div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><span>MT</span></div>
+          <div class="testimonial-meta">
+            <div class="testimonial-name">Minh Tuấn</div>
+            <div class="testimonial-company">COO, Vietnam Tech Group</div>
+          </div>
+        </div>
+        <div class="testimonial-metric">
+          <span class="metric-value">3x</span>
+          <span class="metric-label">Nhanh hơn so với quy trình thông thường</span>
+        </div>
+      </div>
+      <div class="testimonial-card reveal reveal-delay-2">
+        <div class="testimonial-quote">
+          "Giải pháp chuyển đổi số của PFF đã thay đổi hoàn toàn cách vận hành của công ty. Hệ thống ERP mới giúp chúng tôi quản lý hiệu quả gấp đôi."
+        </div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar"><span>TL</span></div>
+          <div class="testimonial-meta">
+            <div class="testimonial-name">Thanh Lan</div>
+            <div class="testimonial-company">CFO, Dragon Logistics</div>
+          </div>
+        </div>
+        <div class="testimonial-metric">
+          <span class="metric-value">2x</span>
+          <span class="metric-label">Tăng hiệu suất vận hành</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-wrapper">
+      <div class="contact-info reveal">
+        <span class="section-tag">Liên hệ</span>
+        <h2>Bắt Đầu Hành Trình Cùng Chúng Tôi</h2>
+        <p>Đặt lịch tư vấn miễn phí để nhận đánh giá toàn diện về nhu cầu doanh nghiệp của bạn.</p>
+        <div class="contact-detail">
+          <i data-lucide="map-pin"></i>
+          <div>
+            <strong>Văn phòng</strong>
+            Tầng 12, Tòa nhà Viettel, 285 Cách Mạng Tháng 8, Quận 10, TP.HCM
+          </div>
+        </div>
+        <div class="contact-detail">
+          <i data-lucide="phone"></i>
+          <div>
+            <strong>Điện thoại</strong>
+            (028) 3823 4567
+          </div>
+        </div>
+        <div class="contact-detail">
+          <i data-lucide="mail"></i>
+          <div>
+            <strong>Email</strong>
+            info@pffconsulting.vn
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-delay-1">
+        <form class="contact-form" action="https://formspree.io/f/your-form-id" method="POST">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Họ và tên</label>
+              <input type="text" id="name" name="name" placeholder="Nguyễn Văn A" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="email@congty.vn" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Nội dung</label>
+            <textarea id="message" name="message" placeholder="Cho chúng tôi biết về nhu cầu tư vấn của bạn..." required></textarea>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn-primary">
+              <i data-lucide="send" style="width:16px;height:16px"></i>
+              Gửi Yêu Cầu Tư Vấn
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">PFF<span> Consulting</span></a>
+        <p>Đối tác tư vấn chiến lược hàng đầu cho doanh nghiệp Việt Nam trong lĩnh vực Tài chính, Pháp lý và Công nghệ.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+          <a href="#" aria-label="Youtube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Dịch vụ</h4>
+        <a href="#">Tài chính & Kế toán</a>
+        <a href="#">Tư vấn Pháp lý</a>
+        <a href="#">Giải pháp Công nghệ</a>
+        <a href="#">Tư vấn Chiến lược</a>
+      </div>
+      <div class="footer-col">
+        <h4>Công ty</h4>
+        <a href="#">Về chúng tôi</a>
+        <a href="#">Đội ngũ</a>
+        <a href="#">Tuyển dụng</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Hỗ trợ</h4>
+        <a href="#">Liên hệ</a>
+        <a href="#">Câu hỏi thường gặp</a>
+        <a href="#">Chính sách bảo mật</a>
+        <a href="#">Điều khoản dịch vụ</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 PFF Consulting. Bảo lưu mọi quyền.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Initialize Lucide icons
+lucide.createIcons();
+
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+// Mobile menu toggle
+const mobileToggle = document.getElementById('mobileToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+mobileToggle.addEventListener('click', () => {
+  mobileMenu.classList.toggle('open');
+});
+// Close mobile menu on link click
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+});
+
+// Scroll reveal with Intersection Observer
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+revealElements.forEach(el => revealObserver.observe(el));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      const offset = navbar.offsetHeight + 16;
+      const position = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: position, behavior: 'smooth' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
