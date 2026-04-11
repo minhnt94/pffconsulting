@@ -1,0 +1,57 @@
+---
+import { Calculator, Scale, Cpu, ArrowRight } from '@lucide/astro';
+---
+<section class="bg-warm-gray py-12 md:py-16 lg:py-20" id="services">
+  <div class="container">
+    <div class="text-center mb-12 reveal">
+      <span class="inline-block text-gold text-[13px] font-semibold tracking-[0.08em] uppercase mb-3">Dịch vụ</span>
+      <h2>Giải Pháp Chuyên Biệt Cho Mọi Nhu Cầu</h2>
+      <p class="text-text-secondary max-w-[520px] mx-auto mt-3 text-[15px]">
+        Ba trụ cột dịch vụ cốt lõi, được thiết kế riêng để hỗ trợ doanh nghiệp vận hành hiệu quả và phát triển vượt bậc.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Finance & Accounting -->
+      <div class="bg-white border border-border rounded-[var(--radius-md)] px-6 py-8 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lg reveal">
+        <div class="w-14 h-14 bg-navy/6 rounded-[var(--radius-sm)] flex items-center justify-center mb-5">
+          <Calculator class="w-7 h-7 text-navy" />
+        </div>
+        <h3 class="mb-3">Tài Chính & Kế Toán</h3>
+        <p class="text-text-secondary text-sm leading-[1.7] mb-5">
+          Kiểm toán, kế toán doanh nghiệp, tư vấn thuế, lập kế hoạch tài chính và báo cáo tài chính theo chuẩn quốc tế. Tối ưu hóa dòng tiền và quản lý rủi ro tài chính.
+        </p>
+        <a href="#contact" class="inline-flex items-center gap-1.5 text-navy text-sm font-semibold group">
+          Tìm hiểu thêm <ArrowRight class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+        </a>
+      </div>
+
+      <!-- Legal -->
+      <div class="bg-white border border-border rounded-[var(--radius-md)] px-6 py-8 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lg reveal reveal-delay-1">
+        <div class="w-14 h-14 bg-navy/6 rounded-[var(--radius-sm)] flex items-center justify-center mb-5">
+          <Scale class="w-7 h-7 text-navy" />
+        </div>
+        <h3 class="mb-3">Tư Vấn Pháp Lý</h3>
+        <p class="text-text-secondary text-sm leading-[1.7] mb-5">
+          Luật doanh nghiệp, soạn thảo và rà soát hợp đồng, bảo hộ sở hữu trí tuệ, tuân thủ pháp luật và giải quyết tranh chấp thương mại.
+        </p>
+        <a href="#contact" class="inline-flex items-center gap-1.5 text-navy text-sm font-semibold group">
+          Tìm hiểu thêm <ArrowRight class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+        </a>
+      </div>
+
+      <!-- Technology -->
+      <div class="bg-white border border-border rounded-[var(--radius-md)] px-6 py-8 transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lg reveal reveal-delay-2">
+        <div class="w-14 h-14 bg-navy/6 rounded-[var(--radius-sm)] flex items-center justify-center mb-5">
+          <Cpu class="w-7 h-7 text-navy" />
+        </div>
+        <h3 class="mb-3">Giải Pháp Công Nghệ</h3>
+        <p class="text-text-secondary text-sm leading-[1.7] mb-5">
+          Chuyển đổi số toàn diện, triển khai phần mềm doanh nghiệp (ERP, CRM), bảo mật thông tin và hạ tầng công nghệ đám mây.
+        </p>
+        <a href="#contact" class="inline-flex items-center gap-1.5 text-navy text-sm font-semibold group">
+          Tìm hiểu thêm <ArrowRight class="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

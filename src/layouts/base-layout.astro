@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import Navbar from '../components/navbar.astro';
+import Footer from '../components/footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+---
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalURL} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="PFF Consulting" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "PFF Consulting",
+    "url": "https://pffconsulting.com",
+    "description": "Giải pháp tư vấn toàn diện về Tài chính, Pháp lý và Công nghệ cho doanh nghiệp Việt Nam.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Tầng 12, Tòa nhà Viettel, 285 Cách Mạng Tháng 8",
+      "addressLocality": "Quận 10, TP.HCM",
+      "addressCountry": "VN"
+    },
+    "telephone": "(028) 3823 4567",
+    "email": "info@pffconsulting.vn"
+  })} />
+</head>
+<body>
+  <!-- Skip to content -->
+  <a href="#main-content" class="fixed top-0 left-0 z-[200] -translate-y-full bg-gold text-navy px-4 py-2 font-semibold transition-transform focus:translate-y-0">
+    Chuyển đến nội dung chính
+  </a>
+
+  <Navbar />
+
+  <main id="main-content">
+    <slot />
+  </main>
+
+  <Footer />
+
+  <!-- Intersection Observer for scroll reveals -->
+  <script>
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    revealElements.forEach(el => revealObserver.observe(el));
+  </script>
+</body>
+</html>
