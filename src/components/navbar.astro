@@ -1,19 +1,19 @@
 ---
 import { Calendar } from '@lucide/astro';
 ---
-<nav class="fixed top-0 left-0 right-0 z-100 bg-navy transition-shadow duration-300" id="navbar">
+<nav class="fixed top-0 left-0 right-0 z-100 bg-slate transition-shadow duration-300" id="navbar">
   <div class="container flex items-center justify-between py-4">
     <a href="#" class="font-heading text-[22px] font-extrabold text-white">
-      PFF<span class="text-gold"> Consulting</span>
+      PFF<span class="text-emerald"> Consulting</span>
     </a>
 
     <!-- Desktop nav -->
     <div class="hidden lg:flex items-center gap-8">
-      <a href="#services" class="relative text-text-on-dark text-sm font-medium tracking-[0.02em] after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-gold after:transition-[width] after:duration-200 hover:after:w-full">Dịch vụ</a>
-      <a href="#about" class="relative text-text-on-dark text-sm font-medium tracking-[0.02em] after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-gold after:transition-[width] after:duration-200 hover:after:w-full">Về chúng tôi</a>
-      <a href="#team" class="relative text-text-on-dark text-sm font-medium tracking-[0.02em] after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-gold after:transition-[width] after:duration-200 hover:after:w-full">Đội ngũ</a>
-      <a href="#contact" class="relative text-text-on-dark text-sm font-medium tracking-[0.02em] after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-gold after:transition-[width] after:duration-200 hover:after:w-full">Liên hệ</a>
-      <a href="#contact" class="inline-flex items-center gap-2 bg-gold text-navy font-body text-sm font-semibold tracking-[0.03em] px-6 py-3 rounded-[var(--radius-sm)] border-none cursor-pointer transition-all duration-200 hover:bg-gold-hover hover:shadow-gold hover:-translate-y-px whitespace-nowrap">
+      <a href="#services" class="relative text-text-on-dark text-sm font-medium tracking-[0.02em] after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-emerald after:transition-[width] after:duration-200 hover:after:w-full">Dịch vụ</a>
+      <a href="#about" class="relative text-text-on-dark text-sm font-medium tracking-[0.02em] after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-emerald after:transition-[width] after:duration-200 hover:after:w-full">Về chúng tôi</a>
+      <a href="#team" class="relative text-text-on-dark text-sm font-medium tracking-[0.02em] after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-emerald after:transition-[width] after:duration-200 hover:after:w-full">Đội ngũ</a>
+      <a href="#contact" class="relative text-text-on-dark text-sm font-medium tracking-[0.02em] after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-emerald after:transition-[width] after:duration-200 hover:after:w-full">Liên hệ</a>
+      <a href="#contact" class="inline-flex items-center gap-2 bg-emerald text-slate font-body text-sm font-semibold tracking-[0.03em] px-6 py-3 rounded-[var(--radius-sm)] border-none cursor-pointer transition-all duration-200 hover:bg-emerald-hover hover:shadow-emerald hover:-translate-y-px whitespace-nowrap">
         <Calendar class="w-4 h-4" />
         Tư Vấn Miễn Phí
       </a>
@@ -28,12 +28,12 @@ import { Calendar } from '@lucide/astro';
   </div>
 
   <!-- Mobile menu -->
-  <div class="hidden fixed top-[56px] left-0 right-0 bg-navy px-5 py-6 flex-col gap-5 border-t border-navy-light lg:hidden" id="mobile-menu">
+  <div class="hidden fixed top-[56px] left-0 right-0 bg-slate px-5 py-6 flex-col gap-5 border-t border-slate-light lg:hidden" id="mobile-menu">
     <a href="#services" class="text-text-on-dark text-base font-medium py-2">Dịch vụ</a>
     <a href="#about" class="text-text-on-dark text-base font-medium py-2">Về chúng tôi</a>
     <a href="#team" class="text-text-on-dark text-base font-medium py-2">Đội ngũ</a>
     <a href="#contact" class="text-text-on-dark text-base font-medium py-2">Liên hệ</a>
-    <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-gold text-navy font-body text-sm font-semibold tracking-[0.03em] px-6 py-3 rounded-[var(--radius-sm)] transition-all duration-200 hover:bg-gold-hover">
+    <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-emerald text-slate font-body text-sm font-semibold tracking-[0.03em] px-6 py-3 rounded-[var(--radius-sm)] transition-all duration-200 hover:bg-emerald-hover">
       Tư Vấn Miễn Phí
     </a>
   </div>

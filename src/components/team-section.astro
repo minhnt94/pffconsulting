@@ -8,10 +8,10 @@ const members = [
   { name: 'Phạm Quốc Bảo', role: 'Giám đốc Công nghệ', bio: '10 năm kinh nghiệm chuyển đổi số, từng dẫn dắt dự án ERP cho các tập đoàn đa quốc gia.' },
 ];
 ---
-<section class="bg-warm-gray py-12 md:py-16 lg:py-20" id="team">
+<section class="bg-ivory py-12 md:py-16 lg:py-20" id="team">
   <div class="container">
     <div class="text-center mb-12 reveal">
-      <span class="inline-block text-gold text-[13px] font-semibold tracking-[0.08em] uppercase mb-3">Đội ngũ</span>
+      <span class="inline-block text-emerald-text text-[13px] font-semibold tracking-[0.08em] uppercase mb-3">Đội ngũ</span>
       <h2>Chuyên Gia Hàng Đầu</h2>
       <p class="text-text-secondary max-w-[520px] mx-auto mt-3 text-[15px]">
         Đội ngũ tư vấn giàu kinh nghiệm, tận tâm với sứ mệnh đồng hành phát triển doanh nghiệp Việt.
@@ -19,13 +19,13 @@ const members = [
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       {members.map((member, i) => (
-        <div class:list={['bg-white border border-border rounded-[var(--radius-md)] overflow-hidden transition-[transform,box-shadow] duration-200 hover:-translate-y-1 hover:shadow-lg reveal', i > 0 && `reveal-delay-${i}`]}>
-          <div class="w-full h-60 bg-gradient-to-br from-navy/8 to-navy/15 flex items-center justify-center">
-            <User class="w-16 h-16 text-navy opacity-20" />
+        <div class:list={['bg-white border border-border rounded-[var(--radius-md)] overflow-hidden transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:shadow-lg hover:border-emerald/40 reveal', i > 0 && `reveal-delay-${i}`]}>
+          <div class="w-full h-60 bg-gradient-to-br from-slate/10 to-emerald-deep/20 flex items-center justify-center">
+            <User class="w-16 h-16 text-slate opacity-20" />
           </div>
           <div class="p-6">
             <h4 class="mb-1">{member.name}</h4>
-            <div class="text-gold text-[13px] font-semibold mb-3">{member.role}</div>
+            <div class="text-emerald-text text-[13px] font-semibold mb-3">{member.role}</div>
             <p class="text-text-secondary text-sm leading-relaxed">{member.bio}</p>
           </div>
         </div>

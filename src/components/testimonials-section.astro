@@ -26,10 +26,10 @@ const testimonials = [
   },
 ];
 ---
-<section class="bg-navy py-12 md:py-16 lg:py-20">
+<section class="bg-slate py-12 md:py-16 lg:py-20">
   <div class="container">
     <div class="text-center mb-12 reveal">
-      <span class="inline-block text-gold text-[13px] font-semibold tracking-[0.08em] uppercase mb-3">Khách hàng nói gì</span>
+      <span class="inline-block text-emerald text-[13px] font-semibold tracking-[0.08em] uppercase mb-3">Khách hàng nói gì</span>
       <h2 class="text-white">Được Tin Tưởng Bởi Hàng Trăm Doanh Nghiệp</h2>
       <p class="text-text-on-dark max-w-[520px] mx-auto mt-3 text-[15px]">
         Những chia sẻ thực tế từ các đối tác đã đồng hành cùng PFF Consulting.
@@ -38,12 +38,12 @@ const testimonials = [
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       {testimonials.map((t, i) => (
         <div class:list={['bg-white/6 border border-white/10 rounded-[var(--radius-md)] px-6 py-8 reveal', i > 0 && `reveal-delay-${i}`]}>
-          <div class="text-text-on-dark text-[15px] leading-[1.7] mb-6 italic relative pl-5 border-l-[3px] border-gold">
+          <div class="text-text-on-dark text-[15px] leading-[1.7] mb-6 italic relative pl-5 border-l-[3px] border-emerald">
             "{t.quote}"
           </div>
           <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-full bg-gold/15 flex items-center justify-center">
-              <span class="text-gold font-heading font-bold text-base">{t.initials}</span>
+            <div class="w-12 h-12 rounded-full bg-emerald/15 flex items-center justify-center">
+              <span class="text-emerald font-heading font-bold text-base">{t.initials}</span>
             </div>
             <div>
               <div class="text-white font-semibold text-sm">{t.name}</div>
@@ -51,7 +51,7 @@ const testimonials = [
             </div>
           </div>
           <div class="mt-4 pt-4 border-t border-white/8 flex items-center gap-2">
-            <span class="text-gold font-heading font-extrabold text-[22px]">{t.metricValue}</span>
+            <span class="text-emerald font-heading font-extrabold text-[22px]">{t.metricValue}</span>
             <span class="text-text-on-dark text-xs opacity-70">{t.metricLabel}</span>
           </div>
         </div>

@@ -1,16 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors */
-  --color-navy: #0F1F3F;
-  --color-navy-light: #1A3058;
-  --color-gold: #D4AF37;
-  --color-gold-hover: #C4A030;
-  --color-warm-gray: #F5F3F0;
-  --color-text-primary: #1A1A1A;
-  --color-text-secondary: #4A5568;
-  --color-text-on-dark: #E8E6E3;
-  --color-border: #E2E0DD;
+  /* Colors — dark surfaces (slate) */
+  --color-slate: #0F1C2E;
+  --color-slate-light: #1B2C42;
+  --color-emerald-deep: #0B4A3F;
+
+  /* Colors — accent (emerald) */
+  --color-emerald: #10B981;
+  --color-emerald-hover: #059669;
+  --color-emerald-text: #047857; /* AA-contrast accent for small text on light surfaces */
+
+  /* Colors — light surface */
+  --color-ivory: #F7F8F6;
+
+  /* Colors — text & lines */
+  --color-text-primary: #0F1A26;
+  --color-text-secondary: #4B5563;
+  --color-text-on-dark: #CBD5E1;
+  --color-border: #E5E7EB;
   --color-success: #059669;
   --color-error: #DC2626;
 
@@ -19,16 +27,16 @@
   --font-body: 'Be Vietnam Pro', sans-serif;
 
   /* Border Radius */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
   --radius-full: 9999px;
 
   /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(15, 31, 63, 0.06);
-  --shadow-md: 0 4px 12px rgba(15, 31, 63, 0.08);
-  --shadow-lg: 0 8px 30px rgba(15, 31, 63, 0.12);
-  --shadow-gold: 0 4px 20px rgba(212, 175, 55, 0.25);
+  --shadow-sm: 0 1px 3px rgba(15, 28, 46, 0.06);
+  --shadow-md: 0 4px 14px rgba(15, 28, 46, 0.08);
+  --shadow-lg: 0 10px 34px rgba(15, 28, 46, 0.12);
+  --shadow-emerald: 0 6px 22px rgba(16, 185, 129, 0.28);
 }
 
 /* Base resets — MUST be in @layer base so Tailwind utilities can override */
@@ -42,7 +50,7 @@
     font-size: 15px;
     line-height: 1.6;
     color: var(--color-text-primary);
-    background: var(--color-warm-gray);
+    background: var(--color-ivory);
     -webkit-font-smoothing: antialiased;
   }
 
